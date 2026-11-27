@@ -23,8 +23,70 @@ export type PlannerInput = { leaveDays: number; dailyWage: number | null; deadli
 
 ## Shared Types Contract (IMPORT these, do NOT redefine)
 ```typescript
-// Domain types — add your app-specific types here
-export {};
+// Domain types — 순수 타입 모듈(런타임 문장 없음). STORAGE_VERSION 같은 상수는 저장 모듈에 둔다.
+
+/** YYYY-MM-DD 문자열 */
+export type ISODate = string;
+
+/** 플래너 입력. dailyWage가 null이면 금액 환산을 하지 않는다. */
+export type PlannerInput = { leaveDays: number; dailyWage: number | null; deadline: ISODate };
+
+/** 공휴일 한 건 */
+export type Holiday = { date: ISODate; name: string; isSubstitute: boolean };
+
+/** 한 해 분량의 공휴일 데이터 */
+export type HolidayYearData = { year: number; holidays: Holiday[] };
+
+/** 연차를 붙여 만든 연속 휴무 구간 */
+export type BridgeBlock = {
+  startDate: ISODate;
+  endDate: ISODate;
+  /** 구간 전체 일수(주말·공휴일 포함) */
+  totalDays: number;
+  /** 사용하는 연차 일수 */
+  leaveCount: number;
+  leaveDates: ISODate[];
+  /** 연차 1일당 쉬는 일수 */
+  efficiency: number;
+  holidayNames: string[];
+};
+
+/** 연차 N일일 때의 최적 구간 */
+export type LeaveCountRow = { leaveCount: number; block: BridgeBlock };
+
+export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data";
+
+export type PlanResult =
+  | { ok: true; bridges: BridgeBlock[]; byLeaveCount: LeaveCountRow[] }
+  | { ok: false; error: PlanError; missingYears?: number[] };
+
+/** 다가오는 연휴 */
+export type NextLongWeekend = {
+  startDate: ISODate;
+  endDate: ISODate;
+  days: number;
+  inProgress: boolean;
+  dday: number;
+};
+
+/** 저장된 휴가 계획 */
+export type LeavePlan = { id: string; name: string; leaveDates: ISODate[]; createdAt: number };
+
+/** 아직 저장 전인 휴가 계획 초안 */
+export type LeavePlanDraft = { name: string; leaveDates: ISODate[] };
+
+/** localStorage 'lbp:input' */
+export type StoredInput = PlannerInput & { version: 1 };
+
+/** localStorage 'lbp:plans' */
+export type StoredPlans = { version: 1; plans: LeavePlan[] };
+
+/** 저장된 계획 읽기 결과. 깨진 항목은 건너뛰고 개수만 센다. */
+export type PlansReadResult = { plans: LeavePlan[]; skippedCount: number };
+
+/** navigate state 계약 */
+export type ResultRouteState = { input: PlannerInput };
+export type CalendarRouteState = { draft?: LeavePlanDraft };
 
 ```
 
@@ -49,6 +111,7 @@ export {};
   hooks/
   lib/
     analytics.ts
+    contract.ts
     review.ts
     share.ts
     storage.ts
@@ -63,14 +126,19 @@ export {};
   styles/
     globals.css
     reward-ad.css
+  test/
+    fixtures.ts
+    setup.ts
   types/
   vite-env.d.ts
 
 ### Exports (src/lib/)
 - analytics.ts: export type LogFields = Record<string, string | number | boolean | null>; export const DWELL_MS = 3000; export function fireAndForget(call: () => unknown): void; export function logScreen(page: string, extra?: LogFields): void; export function logClick(name: string, extra?: LogFields): void; export function logImpression(name: string, extra?: LogFields): void; export function useScreenLog(page: string): void
+- contract.ts: export type ISODate = string; export type PlannerInput =
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
+- types.ts: export type ISODate = string; export type PlannerInput =; export type Holiday =; export type HolidayYearData =; export type BridgeBlock =; export type LeaveCountRow =; export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data"; export type PlanResult = |
 - utils.ts: export function cn(...classes: (string | boolean | undefined | null)[]): string; export function formatNumber(n: number): string; export function formatCurrency(n: number, currency = 'KRW'): string
 
 ### Components (src/components/)
@@ -89,6 +157,9 @@ export {};
 - TossPurchase.tsx: TossPurchase
 - TossRewardAd.tsx: TossRewardAd
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
+
+## Already Implemented (do NOT duplicate or overwrite)
+- 0001: 도메인 타입 + RouteState + 테스트 환경·픽스처 (files: src/lib/types.ts, package.json, vite.config.ts, src/test/setup.ts, src/test/fixtures.ts)
 
 ## Available exports from existing files
 // src/App.tsx
