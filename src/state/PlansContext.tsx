@@ -24,9 +24,10 @@ export function PlansProvider({ children }: { children: ReactNode }) {
     setState(readPlans());
   }, []);
 
-  // 쓰기 성공 시에만 목록을 다시 읽는다. 쓰기는 깨진 항목을 걸러 저장하므로 skippedCount는 0이 된다
+  // 쓰기 뒤 목록을 다시 읽는다. 성공하면 깨진 항목이 걸러져 skippedCount는 0, 실패하면(이미 사라진 계획 등) 저장값 그대로 다시 그린다
   const afterWrite = useCallback((result: WriteResult): WriteResult => {
     if (result.ok) setState({ plans: loadPlans(), skippedCount: 0 });
+    else setState(readPlans());
     return result;
   }, []);
 
