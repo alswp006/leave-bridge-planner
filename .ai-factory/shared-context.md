@@ -95,8 +95,11 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
   App.tsx
   components/
     AdSlot.tsx
+    AllowanceCard.tsx
     Amount.tsx
     BottomCTA.tsx
+    BridgeCards.test.tsx
+    BridgeCards.tsx
     Card.tsx
     CountUp.tsx
     EmptyState.tsx
@@ -104,6 +107,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     LoadingState.tsx
     MiniBar.tsx
     PageShell.tsx
+    ResultActions.tsx
     ScreenScaffold.tsx
     Sparkline.tsx
     StateView.tsx
@@ -177,8 +181,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
 - storage/planValidation.ts: export const MAX_PLANS = 20; export const PLAN_NAME_MAX = 20; export type ValidateOptions =; export type ValidateResult =; export function findConflict(date: ISODate, plans: LeavePlan[], excludeId?: string): LeavePlan | undefined; export function validateDraft(draft: LeavePlanDraft, existingPlans: LeavePlan[], opts: ValidateOptions): ValidateResult; export function countPlannedLeave(plans: LeavePlan[], holidays: Record<ISODate, string>): number
-- storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans(): LeavePlan[]
-- storage/plansWrite.ts: export type WriteResult =; export function addPlan...
+- storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans()...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -192,6 +195,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0008: 홈 폼 로직(입력 필터·검증·기한 Chip) + 제출 로직 (files: src/lib/inputForm.ts, src/lib/inputForm.test.ts, src/lib/homeSubmit.ts, src/lib/homeSubmit.test.ts)
 - 0009: 상태관리 — PlansContext + useBridgePlan + 테스트 렌더 헬퍼 (files: src/state/PlansContext.tsx, src/state/useBridgePlan.ts, src/test/renderWithProviders.tsx, src/state/PlansContext.test.tsx, src/state/useBridgePlan.test.tsx)
 - 0010: 공통 UI 골격(ScreenScaffold·SubmitFooter·LoadingState·EmptyState) (files: src/components/ScreenScaffold.tsx, src/components/SubmitFooter.tsx, src/components/LoadingState.tsx, src/components/EmptyState.tsx, src/components/common.test.tsx)
+- 0012: 결과 무료 층 컴포넌트 — SummaryHero·BridgeCards·AllowanceCard·ResultActions (files: src/components/SummaryHero.tsx, src/components/BridgeCards.tsx, src/components/AllowanceCard.tsx, src/components/ResultActions.tsx, src/components/BridgeCards.test.tsx)
 
 ## Available exports from existing files
 // src/App.tsx
@@ -200,12 +204,18 @@ export default function App() {
 // src/components/AdSlot.tsx
 export function AdSlot({ adGroupId, className, variant, theme }: AdSlotProps) {
 
+// src/components/AllowanceCard.tsx
+export function AllowanceCard({ dailyWage, days }: { dailyWage: number | null; days: number }) {
+
 // src/components/Amount.tsx
 export function Amount({
 
 // src/components/BottomCTA.tsx
 export function SubmitFooter({
 export function ButtonStack({
+
+// src/components/BridgeCards.tsx
+export function BridgeCards({ bridges }: { bridges: BridgeBlock[] }) {
 
 // src/components/Card.tsx
 export function Card({
@@ -229,6 +239,9 @@ export function MiniBar({
 // src/components/PageShell.tsx
 export function PageShell({
 
+// src/components/ResultActions.tsx
+export function ResultActions() {
+
 // src/components/ScreenScaffold.tsx
 export function ScreenScaffold({
 
@@ -241,6 +254,9 @@ export function LoadingState({
 
 // src/components/SubmitFooter.tsx
 export function SubmitFooter({
+
+// src/components/SummaryHero.tsx
+export function SummaryHero(props: GenericProps | MaxDaysProps) {
 
 // src/components/TossPurchase.tsx
 export interface TossPurchaseResult {
@@ -258,13 +274,4 @@ export const HOLIDAY_DATA: HolidayYearData[] = [
 
 // src/lib/analytics.ts
 export type LogFields = Record<string, string | number | boolean | null>;
-export const DWELL_MS = 3000;
-export function fireAndForget(call: () => unknown): void {
-export function logScreen(page: string, extra?: LogFields): void {
-export function logClick(name: string, extra?: LogFields): void {
-export function logImpression(name: string, extra?: LogFields): void {
-export function useScreenLog(page: string): void {
-
-// src/lib/contract.ts
-export type ISODate = string;
-export type PlannerInp
+export c
