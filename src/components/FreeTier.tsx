@@ -37,7 +37,7 @@ export function FreeTier({
         </>
       ) : (
         <EmptyState
-          icon={<Asset.ContentIcon name="iconStarRegular" alt="" style={{ width: 48, height: 48 }} />}
+          icon={<Asset.ContentIcon name="icon-star-mono" alt="" style={{ width: 48, height: 48 }} />}
           text={emptyMessage ?? DEFAULT_EMPTY_MESSAGE}
         />
       )}

@@ -48,17 +48,25 @@ export function useHomeForm() {
   const [wageDisplay, setWageDisplay] = useState(initial.dailyWage);
   const [deadline, setDeadline] = useState<ISODate>(initial.deadline);
   const [submitted, setSubmitted] = useState(false);
+  const [touched, setTouched] = useState({ leave: false, wage: false });
   const leaveRef = useRef<HTMLInputElement>(null);
   const wageRef = useRef<HTMLInputElement>(null);
 
   // 천 단위 콤마는 표시용이다 — 검증·저장에는 숫자만 쓴다
   const wageRaw = wageDisplay.replace(/,/g, "");
-  const errors: FormError[] = submitted ? validateHomeForm({ leaveDays, dailyWage: wageRaw }) : [];
-  const leaveError = errors.find((e) => e.field === "leaveDays")?.message;
-  const wageError = errors.find((e) => e.field === "dailyWage")?.message;
+  const errors: FormError[] = validateHomeForm({ leaveDays, dailyWage: wageRaw });
+  // 값을 넣은 칸은 바로, 그 밖의 칸은 제출 뒤에 에러를 보인다
+  const leaveError = errors.find((e) => e.field === "leaveDays" && (submitted || touched.leave))?.message;
+  const wageError = errors.find((e) => e.field === "dailyWage" && (submitted || touched.wage))?.message;
 
-  const changeLeaveDays = (raw: string) => setLeaveDays(filterNumericInput(raw));
-  const changeWage = (raw: string) => setWageDisplay(formatThousands(filterNumericInput(raw)));
+  const changeLeaveDays = (raw: string) => {
+    setTouched((t) => ({ ...t, leave: true }));
+    setLeaveDays(filterNumericInput(raw));
+  };
+  const changeWage = (raw: string) => {
+    setTouched((t) => ({ ...t, wage: true }));
+    setWageDisplay(formatThousands(filterNumericInput(raw)));
+  };
 
   const selectDeadline = (next: ISODate) => {
     if (next !== deadline) fireHaptic("tickWeak");

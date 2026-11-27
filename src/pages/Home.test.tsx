@@ -32,9 +32,10 @@ describe("Home", () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
-  it("에러는 제출 전에는 보이지 않는다", () => {
+  it("값을 넣은 칸의 에러는 제출 전에도 바로 보이고, 건드리지 않은 칸은 조용하다", () => {
     renderHome();
     fireEvent.change(screen.getByLabelText(/남은 연차/), { target: { value: "0" } });
-    expect(screen.queryByText(/입력해주세요/)).toBeNull();
+    expect(screen.getByText("남은 연차는 1~30일 사이로 입력해주세요")).toBeInTheDocument();
+    expect(screen.queryByText(/일 통상임금은/)).toBeNull();
   });
 });

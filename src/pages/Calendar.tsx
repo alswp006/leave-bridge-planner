@@ -85,7 +85,7 @@ export default function Calendar() {
       <Spacing size={4} />
       {plans.length === 0 ? (
         <EmptyState
-          icon={<Asset.ContentIcon name="iconStarRegular" alt="" style={{ width: 48, height: 48 }} />}
+          icon={<Asset.ContentIcon name="icon-star-mono" alt="" style={{ width: 48, height: 48 }} />}
           text="저장된 계획이 없어요"
         />
       ) : (

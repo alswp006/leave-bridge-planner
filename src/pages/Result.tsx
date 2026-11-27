@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ScreenScaffold } from "@/components/ScreenScaffold";
 import { LoadingState } from "@/components/LoadingState";
 import { FreeTier } from "@/components/FreeTier";
@@ -30,6 +31,16 @@ function ResultBody({ input }: { input: PlannerInput }) {
 
 export default function Result() {
   const resolved = useResultInput();
+
+  // 홈에서 스크롤한 채로 넘어와도 결과 요약부터 보이게 맨 위에서 시작한다
+  useEffect(() => {
+    try {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    } catch {
+      /* jsdom 등 스크롤 미지원 환경은 무시 */
+    }
+  }, []);
 
   return (
     <ScreenScaffold>
