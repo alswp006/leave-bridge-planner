@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Paragraph, Spacing } from "@toss/tds-mobile";
 import { Card } from "./Card";
+import { CountUp } from "./CountUp";
 
 /**
  * 요약 히어로 카드 — 탭 홈/대시보드의 시각적 앵커.
@@ -17,14 +18,7 @@ import { Card } from "./Card";
  *     action={<Button variant="fill" display="block" onClick={...}>시뮬레이션 시작</Button>}
  *   />
  */
-export function SummaryHero({
-  label,
-  value,
-  caption,
-  action,
-  ai,
-  testId,
-}: {
+type GenericProps = {
   label: ReactNode;
   /** 보통 <Amount .../> 또는 강조 텍스트(typography t1~t2) */
   value: ReactNode;
@@ -34,7 +28,24 @@ export function SummaryHero({
   /** AI 생성 결과면 true → "AI가 생성한 결과입니다" 라벨 표시(고지 의무) */
   ai?: boolean;
   testId?: string;
-}) {
+};
+
+/** 결과 화면용 — 가장 길게 쉬는 일수 하나를 '최대 N일 연속 휴가'로 보여준다. */
+type MaxDaysProps = { maxDays: number };
+
+export function SummaryHero(props: GenericProps | MaxDaysProps) {
+  if ("maxDays" in props) {
+    return (
+      <Card testId="summary-hero">
+        <Paragraph.Text typography="st11">최대</Paragraph.Text>
+        <Spacing size={4} />
+        <CountUp value={props.maxDays} unit="일" typography="t1" />
+        <Spacing size={4} />
+        <Paragraph.Text typography="t6">연속 휴가</Paragraph.Text>
+      </Card>
+    );
+  }
+  const { label, value, caption, action, ai, testId } = props;
   return (
     <Card testId={testId}>
       <Paragraph.Text typography="st11">{label}</Paragraph.Text>

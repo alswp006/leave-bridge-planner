@@ -99,12 +99,15 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     BottomCTA.tsx
     Card.tsx
     CountUp.tsx
+    EmptyState.tsx
     FloatingTabBar.tsx
+    LoadingState.tsx
     MiniBar.tsx
     PageShell.tsx
     ScreenScaffold.tsx
     Sparkline.tsx
     StateView.tsx
+    SubmitFooter.tsx
     SummaryHero.tsx
     TossPurchase.tsx
     TossRewardAd.tsx
@@ -175,7 +178,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
 - storage/planValidation.ts: export const MAX_PLANS = 20; export const PLAN_NAME_MAX = 20; export type ValidateOptions =; export type ValidateResult =; export function findConflict(date: ISODate, plans: LeavePlan[], excludeId?: string): LeavePlan | undefined; export function validateDraft(draft: LeavePlanDraft, existingPlans: LeavePlan[], opts: ValidateOptions): ValidateResult; export function countPlannedLeave(plans: LeavePlan[], holidays: Record<ISODate, string>): number
 - storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans(): LeavePlan[]
-- storage/plansWrite.ts: export type WriteResult =; export function addPlan(draft: LeavePlanDraft): WriteResult; export function updateP...
+- storage/plansWrite.ts: export type WriteResult =; export function addPlan...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -188,6 +191,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0007: 다음 연휴 계산(nextLongWeekend) + 네이티브 호출 안전 래퍼 (files: src/lib/longWeekend.ts, src/lib/longWeekend.test.ts, src/lib/native.ts, src/lib/native.test.ts)
 - 0008: 홈 폼 로직(입력 필터·검증·기한 Chip) + 제출 로직 (files: src/lib/inputForm.ts, src/lib/inputForm.test.ts, src/lib/homeSubmit.ts, src/lib/homeSubmit.test.ts)
 - 0009: 상태관리 — PlansContext + useBridgePlan + 테스트 렌더 헬퍼 (files: src/state/PlansContext.tsx, src/state/useBridgePlan.ts, src/test/renderWithProviders.tsx, src/state/PlansContext.test.tsx, src/state/useBridgePlan.test.tsx)
+- 0010: 공통 UI 골격(ScreenScaffold·SubmitFooter·LoadingState·EmptyState) (files: src/components/ScreenScaffold.tsx, src/components/SubmitFooter.tsx, src/components/LoadingState.tsx, src/components/EmptyState.tsx, src/components/common.test.tsx)
 
 ## Available exports from existing files
 // src/App.tsx
@@ -209,15 +213,24 @@ export function Card({
 // src/components/CountUp.tsx
 export function CountUp({
 
+// src/components/EmptyState.tsx
+export function EmptyState({
+
 // src/components/FloatingTabBar.tsx
 export type TabItem = {
 export function FloatingTabBar({ items }: { items: TabItem[] }) {
+
+// src/components/LoadingState.tsx
+export function LoadingState({ rows = 3 }: { rows?: number }) {
 
 // src/components/MiniBar.tsx
 export function MiniBar({
 
 // src/components/PageShell.tsx
 export function PageShell({
+
+// src/components/ScreenScaffold.tsx
+export function ScreenScaffold({
 
 // src/components/Sparkline.tsx
 export function Sparkline({
@@ -226,8 +239,8 @@ export function Sparkline({
 export function EmptyState({
 export function LoadingState({
 
-// src/components/SummaryHero.tsx
-export function SummaryHero({
+// src/components/SubmitFooter.tsx
+export function SubmitFooter({
 
 // src/components/TossPurchase.tsx
 export interface TossPurchaseResult {
@@ -254,9 +267,4 @@ export function useScreenLog(page: string): void {
 
 // src/lib/contract.ts
 export type ISODate = string;
-export type PlannerInput = { leaveDays: number; dailyWage: number | null; deadline: ISODate };
-
-// src/lib/date.ts
-export function __setClock(fn: (() => Date) | null): void {
-export function parseISODate(raw: unknown): ISODate | null {
-export function getTod
+export type PlannerInp
