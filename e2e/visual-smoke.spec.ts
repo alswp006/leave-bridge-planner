@@ -12,14 +12,22 @@ import { test, expect, type Page } from "@playwright/test";
  */
 const ROUTES: { path: string; name: string }[] = [
   { path: "/", name: "home" },
-  // { path: "/result", name: "result" },   // ← 이 앱의 라우트를 추가
+  { path: "/result", name: "result" },
   // { path: "/settings", name: "settings" },
 ];
 
 /** 데이터가 필요한 화면용 localStorage 시드(앱에 맞게 채워라). 앱 스크립트보다 먼저 실행된다. */
 async function seed(page: Page): Promise<void> {
   await page.addInitScript(() => {
-    // window.localStorage.setItem("MY_STORAGE_KEY", JSON.stringify({ /* ... */ }));
+    // 결과 화면용 저장 입력 — 마감일은 오늘 기준 약 4개월 뒤(공휴일 데이터 범위 안)
+    const d = new Date();
+    d.setMonth(d.getMonth() + 4);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const deadline = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    window.localStorage.setItem(
+      "lbp:input",
+      JSON.stringify({ version: 1, leaveDays: 3, dailyWage: 100000, deadline }),
+    );
   });
 }
 

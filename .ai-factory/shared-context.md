@@ -167,7 +167,10 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     PlansContext.tsx
     useBridgePlan.test.tsx
     useBridgePlan.ts
+    useDateSelection.test.tsx
     useDateSelection.ts
+    usePlanEditor.test.tsx
+    usePlanEditor.ts
   styles/
     globals.css
     reward-ad.css
@@ -193,7 +196,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - planner/planBridges.ts: export function planBridges( input:
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
-- storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null...
+- storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: u...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -211,6 +214,10 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0013: 결과 무료 층 조립 — MyPlans + FreeTier (files: src/components/MyPlans.tsx, src/components/FreeTier.tsx, src/components/MyPlans.test.tsx, src/components/FreeTier.test.tsx)
 - 0014: 결과 잠금 층 컴포넌트 — CompareCard·BridgeListCard·LockedTier·ResultLockedSection (files: src/components/MiniBar.tsx, src/components/CompareCard.tsx, src/components/BridgeListCard.tsx, src/components/LockedTier.tsx, src/components/ResultLockedSection.tsx)
 - 0016: 계획 달력 컴포넌트·로직 — CalendarGrid·useDateSelection·calendarSummary (files: src/components/CalendarGrid.tsx, src/state/useDateSelection.ts, src/lib/calendarSummary.ts, src/components/CalendarGrid.test.tsx, src/lib/calendarSummary.test.ts)
+- 0017: 계획 편집 상태 훅 — usePlanEditor (files: src/state/usePlanEditor.ts, src/state/usePlanEditor.test.tsx, src/state/useDateSelection.test.tsx)
+
+## TDD 상태
+⚠️ TDD 테스트 파일 자동 작성에 실패했습니다. 소스 코드를 작성하기 전에 `src/__tests__/packet-XXXX.test.ts` 파일에 AC 기반 테스트를 먼저 작성하세요 (TDD red phase). 테스트 작성 후 구현하세요.
 
 ## Available exports from existing files
 // src/App.tsx
