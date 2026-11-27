@@ -104,8 +104,12 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     CountUp.tsx
     EmptyState.tsx
     FloatingTabBar.tsx
+    FreeTier.test.tsx
+    FreeTier.tsx
     LoadingState.tsx
     MiniBar.tsx
+    MyPlans.test.tsx
+    MyPlans.tsx
     PageShell.tsx
     ResultActions.tsx
     ScreenScaffold.tsx
@@ -181,7 +185,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
 - storage/planValidation.ts: export const MAX_PLANS = 20; export const PLAN_NAME_MAX = 20; export type ValidateOptions =; export type ValidateResult =; export function findConflict(date: ISODate, plans: LeavePlan[], excludeId?: string): LeavePlan | undefined; export function validateDraft(draft: LeavePlanDraft, existingPlans: LeavePlan[], opts: ValidateOptions): ValidateResult; export function countPlannedLeave(plans: LeavePlan[], holidays: Record<ISODate, string>): number
-- storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans()...
+- storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | nul...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -196,6 +200,10 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0009: 상태관리 — PlansContext + useBridgePlan + 테스트 렌더 헬퍼 (files: src/state/PlansContext.tsx, src/state/useBridgePlan.ts, src/test/renderWithProviders.tsx, src/state/PlansContext.test.tsx, src/state/useBridgePlan.test.tsx)
 - 0010: 공통 UI 골격(ScreenScaffold·SubmitFooter·LoadingState·EmptyState) (files: src/components/ScreenScaffold.tsx, src/components/SubmitFooter.tsx, src/components/LoadingState.tsx, src/components/EmptyState.tsx, src/components/common.test.tsx)
 - 0012: 결과 무료 층 컴포넌트 — SummaryHero·BridgeCards·AllowanceCard·ResultActions (files: src/components/SummaryHero.tsx, src/components/BridgeCards.tsx, src/components/AllowanceCard.tsx, src/components/ResultActions.tsx, src/components/BridgeCards.test.tsx)
+- 0013: 결과 무료 층 조립 — MyPlans + FreeTier (files: src/components/MyPlans.tsx, src/components/FreeTier.tsx, src/components/MyPlans.test.tsx, src/components/FreeTier.test.tsx)
+
+## TDD 상태
+⚠️ TDD 테스트 파일 자동 작성에 실패했습니다. 소스 코드를 작성하기 전에 `src/__tests__/packet-XXXX.test.ts` 파일에 AC 기반 테스트를 먼저 작성하세요 (TDD red phase). 테스트 작성 후 구현하세요.
 
 ## Available exports from existing files
 // src/App.tsx
@@ -230,11 +238,14 @@ export function EmptyState({
 export type TabItem = {
 export function FloatingTabBar({ items }: { items: TabItem[] }) {
 
+// src/components/FreeTier.tsx
+export function FreeTier({
+
 // src/components/LoadingState.tsx
 export function LoadingState({ rows = 3 }: { rows?: number }) {
 
-// src/components/MiniBar.tsx
-export function MiniBar({
+// src/components/MyPlans.tsx
+export function MyPlans({
 
 // src/components/PageShell.tsx
 export function PageShell({
@@ -273,5 +284,4 @@ export const HOLIDAY_SOURCE: HolidayYearData[] = [
 export const HOLIDAY_DATA: HolidayYearData[] = [
 
 // src/lib/analytics.ts
-export type LogFields = Record<string, string | number | boolean | null>;
-export c
+export type LogFields =
