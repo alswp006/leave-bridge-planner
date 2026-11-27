@@ -101,6 +101,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     BridgeCards.test.tsx
     BridgeCards.tsx
     BridgeListCard.tsx
+    CalendarGrid.test.tsx
+    CalendarGrid.tsx
     Card.tsx
     CompareCard.tsx
     CountUp.tsx
@@ -130,6 +132,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
   hooks/
   lib/
     analytics.ts
+    calendarSummary.test.ts
+    calendarSummary.ts
     contract.ts
     date.test.ts
     date.ts
@@ -163,6 +167,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     PlansContext.tsx
     useBridgePlan.test.tsx
     useBridgePlan.ts
+    useDateSelection.ts
   styles/
     globals.css
     reward-ad.css
@@ -175,6 +180,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 
 ### Exports (src/lib/)
 - analytics.ts: export type LogFields = Record<string, string | number | boolean | null>; export const DWELL_MS = 3000; export function fireAndForget(call: () => unknown): void; export function logScreen(page: string, extra?: LogFields): void; export function logClick(name: string, extra?: LogFields): void; export function logImpression(name: string, extra?: LogFields): void; export function useScreenLog(page: string): void
+- calendarSummary.ts: export type MonthKey = string; export const MAX_MONTH: MonthKey = "2027-12"; export function monthOf(iso: ISODate): MonthKey; export function summarizePlan(leaveDates: ISODate[]): string; export function defaultPlanName(plans: LeavePlan[]): string; export function summarizeSelection(args:; export function draftStartMonth(draft: LeavePlanDraft | undefined, today: ISODate): MonthKey
 - contract.ts: export type ISODate = string; export type PlannerInput =
 - date.ts: export function __setClock(fn: (() => Date) | null): void; export function parseISODate(raw: unknown): ISODate | null; export function getToday(): ISODate; export function addDays(iso: ISODate, n: number): ISODate; export function diffDays(from: ISODate, to: ISODate): number; export function weekdayIndex(iso: ISODate): number; export function isWeekend(iso: ISODate): boolean
 - format.ts: export function formatMD(iso: ISODate): string; export function formatRange(startDate: ISODate, endDate: ISODate): string; export function formatWon(amount: number): string; export function makeDraft(block: BridgeBlock): LeavePlanDraft
@@ -187,8 +193,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - planner/planBridges.ts: export function planBridges( input:
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
-- storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
-- storage/planValidation.ts: export const MAX_PLANS = 20; export const PLAN_NAME_MAX = 20; export type ValidateOptions =; export type ValidateResult =; export function findConflict(date: ISODate, plans: LeavePlan[], excludeId?: string): LeavePlan | undefined; export function validateDraft(draft: LeavePlanDraft, existingPlans: LeavePlan[], opts: ValidateOptions): ValidateResult; export function countPlannedLeave(plans: LeavePlan[], holidays: Record<ISODate, string>): nu...
+- storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -205,6 +210,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0012: 결과 무료 층 컴포넌트 — SummaryHero·BridgeCards·AllowanceCard·ResultActions (files: src/components/SummaryHero.tsx, src/components/BridgeCards.tsx, src/components/AllowanceCard.tsx, src/components/ResultActions.tsx, src/components/BridgeCards.test.tsx)
 - 0013: 결과 무료 층 조립 — MyPlans + FreeTier (files: src/components/MyPlans.tsx, src/components/FreeTier.tsx, src/components/MyPlans.test.tsx, src/components/FreeTier.test.tsx)
 - 0014: 결과 잠금 층 컴포넌트 — CompareCard·BridgeListCard·LockedTier·ResultLockedSection (files: src/components/MiniBar.tsx, src/components/CompareCard.tsx, src/components/BridgeListCard.tsx, src/components/LockedTier.tsx, src/components/ResultLockedSection.tsx)
+- 0016: 계획 달력 컴포넌트·로직 — CalendarGrid·useDateSelection·calendarSummary (files: src/components/CalendarGrid.tsx, src/state/useDateSelection.ts, src/lib/calendarSummary.ts, src/components/CalendarGrid.test.tsx, src/lib/calendarSummary.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
@@ -228,6 +234,10 @@ export function BridgeCards({ bridges }: { bridges: BridgeBlock[] }) {
 
 // src/components/BridgeListCard.tsx
 export function BridgeListCard({ bridges }: { bridges: BridgeBlock[] }) {
+
+// src/components/CalendarGrid.tsx
+export type CalendarGridProps = {
+export function CalendarGrid({
 
 // src/components/Card.tsx
 export function Card({
@@ -281,6 +291,3 @@ export function LoadingState({
 
 // src/components/SubmitFooter.tsx
 export function SubmitFooter({
-
-// src/components/SummaryHero.tsx
-export function SummaryHero(props: GenericProps | MaxDaysProps) {
