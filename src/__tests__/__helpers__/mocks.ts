@@ -373,7 +373,8 @@ export function mockTds() {
             { role: "navigation" },
             slot("upper", upper),
             subtitleTop != null ? h("p", { "data-slot": "subtitle-top" }, subtitleTop) : null,
-            title ? h("h1", null, title) : null,
+            // title이 이미 Top.TitleParagraph(h1)이면 한 번 더 감싸지 않는다 — 벤더도 title 슬롯을 그대로 그린다.
+            title ? (typeof title === "string" ? h("h1", null, title) : title) : null,
             subtitleBottom != null ? h("p", { "data-slot": "subtitle-bottom" }, subtitleBottom) : null,
             slot("right", right),
             slot("lower", lower),

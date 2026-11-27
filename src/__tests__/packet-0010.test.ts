@@ -18,9 +18,10 @@ import { resolve } from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+// mocks.ts를 SDK·TDS import보다 먼저 — vi.mock은 그 뒤에 import되는 모듈부터 적용된다(testing.md).
+import { mockAll } from "@/__tests__/__helpers__/mocks";
 import { generateHapticFeedback } from "@apps-in-toss/web-framework";
 import { Asset } from "@toss/tds-mobile";
-import { mockAll } from "@/__tests__/__helpers__/mocks";
 
 import { ScreenScaffold } from "@/components/ScreenScaffold";
 import { SubmitFooter } from "@/components/SubmitFooter";
