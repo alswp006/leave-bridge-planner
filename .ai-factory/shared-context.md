@@ -122,6 +122,10 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     format.ts
     holidays.test.ts
     holidays.ts
+    homeSubmit.test.ts
+    homeSubmit.ts
+    inputForm.test.ts
+    inputForm.ts
     longWeekend.test.ts
     longWeekend.ts
     native.test.ts
@@ -154,6 +158,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - date.ts: export function __setClock(fn: (() => Date) | null): void; export function parseISODate(raw: unknown): ISODate | null; export function getToday(): ISODate; export function addDays(iso: ISODate, n: number): ISODate; export function diffDays(from: ISODate, to: ISODate): number; export function weekdayIndex(iso: ISODate): number; export function isWeekend(iso: ISODate): boolean
 - format.ts: export function formatMD(iso: ISODate): string; export function formatRange(startDate: ISODate, endDate: ISODate): string; export function formatWon(amount: number): string; export function makeDraft(block: BridgeBlock): LeavePlanDraft
 - holidays.ts: export const HOLIDAY_MAP: Record<ISODate, string> = Object.fromEntries( HOLIDAY_DATA.flatMap((y) => y.holidays.map((h) =; export function getHolidays(year: number): Holiday[]; export function getHolidayName(date: ISODate): string | undefined; export function isOffDay(date: ISODate, map: Record<ISODate, string> = HOLIDAY_MAP): boolean; export function getMissingYears(start: ISODate, end: ISODate): number[]
+- homeSubmit.ts: export type HomeSubmitResult = |; export function submitHome(form:
+- inputForm.ts: export type FormError =; export type DeadlineChip =; export function filterNumericInput(raw: string): string; export function formatThousands(raw: string): string; export function validateHomeForm(form:; export function deriveDeadlineChips( today: ISODate, storedDeadline: ISODate | null, ):
 - longWeekend.ts: export type NextLongWeekendResult = Omit<NextLongWeekend, "dday"> &; export function nextLongWeekend( today: ISODate, holidays: Holidays = HOLIDAY_MAP, ): NextLongWeekendResult | null
 - native.ts: export async function safeShare(opts: ShareAppOptions): Promise<boolean>; export function safeLogImpression(name: string): void; export function safeRequestReviewOnce(): void
 - planner/candidates.ts: export function findCandidates( leaveDays: number, today: ISODate, deadline: ISODate, holidays: Record<ISODate, string>,
@@ -164,9 +170,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - storage/planValidation.ts: export const MAX_PLANS = 20; export const PLAN_NAME_MAX = 20; export type ValidateOptions =; export type ValidateResult =; export function findConflict(date: ISODate, plans: LeavePlan[], excludeId?: string): LeavePlan | undefined; export function validateDraft(draft: LeavePlanDraft, existingPlans: LeavePlan[], opts: ValidateOptions): ValidateResult; export function countPlannedLeave(plans: LeavePlan[], holidays: Record<ISODate, string>): number
 - storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans(): LeavePlan[]
 - storage/plansWrite.ts: export type WriteResult =; export function addPlan(draft: LeavePlanDraft): WriteResult; export function updatePlan(id: string, draft: LeavePlanDraft): WriteResult; export function deletePlan(id: string): WriteResult
-- storage/safeStorage.ts: export const STORAGE_VERSION = 1; export function safeGet(key: string): string | null; export function safeSet(key: string, raw: string): void
-- storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
-- types.ts: export type ISODate = string; export type PlannerInput =; export type Holiday =; export type HolidayYearData =; export type BridgeBlock =; export type...
+- storage/safeStorage.ts: e...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -177,6 +181,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0005: 계획 검증·날짜 충돌 + 쓰기(add/update/delete) (files: src/lib/storage/planValidation.ts, src/lib/storage/plansWrite.ts, src/lib/storage/planValidation.test.ts, src/lib/storage/plansWrite.test.ts)
 - 0006: 징검다리 조합 계산 엔진(planBridges) (files: src/lib/planner/candidates.ts, src/lib/planner/planBridges.ts, src/lib/planner/candidates.test.ts, src/lib/planner/planBridges.test.ts)
 - 0007: 다음 연휴 계산(nextLongWeekend) + 네이티브 호출 안전 래퍼 (files: src/lib/longWeekend.ts, src/lib/longWeekend.test.ts, src/lib/native.ts, src/lib/native.test.ts)
+- 0008: 홈 폼 로직(입력 필터·검증·기한 Chip) + 제출 로직 (files: src/lib/inputForm.ts, src/lib/inputForm.test.ts, src/lib/homeSubmit.ts, src/lib/homeSubmit.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
