@@ -152,7 +152,9 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
+- storage/planValidation.ts: export const MAX_PLANS = 20; export const PLAN_NAME_MAX = 20; export type ValidateOptions =; export type ValidateResult =; export function findConflict(date: ISODate, plans: LeavePlan[], excludeId?: string): LeavePlan | undefined; export function validateDraft(draft: LeavePlanDraft, existingPlans: LeavePlan[], opts: ValidateOptions): ValidateResult; export function countPlannedLeave(plans: LeavePlan[], holidays: Record<ISODate, string>): number
 - storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans(): LeavePlan[]
+- storage/plansWrite.ts: export type WriteResult =; export function addPlan(draft: LeavePlanDraft): WriteResult; export function updatePlan(id: string, draft: LeavePlanDraft): WriteResult; export function deletePlan(id: string): WriteResult
 - storage/safeStorage.ts: export const STORAGE_VERSION = 1; export function safeGet(key: string): string | null; export function safeSet(key: string, raw: string): void
 - storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
 - types.ts: export type ISODate = string; export type PlannerInput =; export type Holiday =; export type HolidayYearData =; export type BridgeBlock =; export type LeaveCountRow =; export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data"; export type PlanResult = |
@@ -169,15 +171,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - PageShell.tsx: PageShell
 - ScreenScaffold.tsx: ScreenScaffold
 - Sparkline.tsx: Sparkline
-- StateView.tsx: EmptyState, LoadingState
-- SummaryHero.tsx: SummaryHero
-- TossPurchase.tsx: TossPurchase
-- TossRewardAd.tsx: TossRewardAd
-
-### Module Dependencies (import graph)
-  lib/date.ts → imports: lib/types
-  lib/format.ts → imports: lib/types, lib/date
-  lib/holidays.ts → imports: data/holidays, lib/types, lib/date
+- StateView.tsx: EmptyState, Loadin...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -185,6 +179,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0002: 날짜 유틸 + 표시 포맷(date.ts, format.ts) (files: src/lib/date.ts, src/lib/format.ts, src/lib/date.test.ts, src/lib/format.test.ts)
 - 0003: 번들 공휴일 데이터 + 조회 + 원문 대조 게이트 (files: src/data/holidays.ts, src/lib/holidays.ts, src/lib/holidays.test.ts, src/data/holidays.source.ts, src/data/holidays.verify.test.ts)
 - 0004: 저장소 읽기 계층(safeStorage·lbp:input·plans 읽기) (files: src/lib/storage/safeStorage.ts, src/lib/storage/inputStorage.ts, src/lib/storage/plansRead.ts, src/lib/storage/inputStorage.test.ts, src/lib/storage/plansRead.test.ts)
+- 0005: 계획 검증·날짜 충돌 + 쓰기(add/update/delete) (files: src/lib/storage/planValidation.ts, src/lib/storage/plansWrite.ts, src/lib/storage/planValidation.test.ts, src/lib/storage/plansWrite.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx

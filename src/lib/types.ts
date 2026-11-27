@@ -26,8 +26,8 @@ export type BridgeBlock = {
   holidayNames: string[];
 };
 
-/** 연차 N일일 때의 최적 구간 */
-export type LeaveCountRow = { leaveCount: number; block: BridgeBlock };
+/** 연차 N일일 때의 최적 구간. 그 일수로 만들 수 있는 구간이 없으면 block은 null */
+export type LeaveCountRow = { leaveCount: number; block: BridgeBlock | null };
 
 export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data";
 
