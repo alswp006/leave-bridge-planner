@@ -108,6 +108,10 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     SummaryHero.tsx
     TossPurchase.tsx
     TossRewardAd.tsx
+  data/
+    holidays.source.ts
+    holidays.ts
+    holidays.verify.test.ts
   hooks/
   lib/
     analytics.ts
@@ -116,6 +120,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     date.ts
     format.test.ts
     format.ts
+    holidays.test.ts
+    holidays.ts
     review.ts
     share.ts
     storage.ts
@@ -141,6 +147,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - contract.ts: export type ISODate = string; export type PlannerInput =
 - date.ts: export function __setClock(fn: (() => Date) | null): void; export function parseISODate(raw: unknown): ISODate | null; export function getToday(): ISODate; export function addDays(iso: ISODate, n: number): ISODate; export function diffDays(from: ISODate, to: ISODate): number; export function weekdayIndex(iso: ISODate): number; export function isWeekend(iso: ISODate): boolean
 - format.ts: export function formatMD(iso: ISODate): string; export function formatRange(startDate: ISODate, endDate: ISODate): string; export function formatWon(amount: number): string; export function makeDraft(block: BridgeBlock): LeavePlanDraft
+- holidays.ts: export const HOLIDAY_MAP: Record<ISODate, string> = Object.fromEntries( HOLIDAY_DATA.flatMap((y) => y.holidays.map((h) =; export function getHolidays(year: number): Holiday[]; export function getHolidayName(date: ISODate): string | undefined; export function isOffDay(date: ISODate, map: Record<ISODate, string> = HOLIDAY_MAP): boolean; export function getMissingYears(start: ISODate, end: ISODate): number[]
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
@@ -166,11 +173,13 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 ### Module Dependencies (import graph)
   lib/date.ts → imports: lib/types
   lib/format.ts → imports: lib/types, lib/date
+  lib/holidays.ts → imports: data/holidays, lib/types, lib/date
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
 - 0001: 도메인 타입 + RouteState + 테스트 환경·픽스처 (files: src/lib/types.ts, package.json, vite.config.ts, src/test/setup.ts, src/test/fixtures.ts)
 - 0002: 날짜 유틸 + 표시 포맷(date.ts, format.ts) (files: src/lib/date.ts, src/lib/format.ts, src/lib/date.test.ts, src/lib/format.test.ts)
+- 0003: 번들 공휴일 데이터 + 조회 + 원문 대조 게이트 (files: src/data/holidays.ts, src/lib/holidays.ts, src/lib/holidays.test.ts, src/data/holidays.source.ts, src/data/holidays.verify.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
@@ -223,6 +232,12 @@ export function TossPurchase({
 export type RewardGateUnlockReason =
 export function TossRewardAd({
 
+// src/data/holidays.source.ts
+export const HOLIDAY_SOURCE: HolidayYearData[] = [
+
+// src/data/holidays.ts
+export const HOLIDAY_DATA: HolidayYearData[] = [
+
 // src/lib/analytics.ts
 export type LogFields = Record<string, string | number | boolean | null>;
 export const DWELL_MS = 3000;
@@ -238,7 +253,4 @@ export type PlannerInput = { leaveDays: number; dailyWage: number | null; deadli
 
 // src/lib/date.ts
 export function __setClock(fn: (() => Date) | null): void {
-export function parseISODate(raw: unknown): ISODate | null {
-export function getToday(): ISODate {
-export function addDays(iso: ISODate, n: number): ISODate {
-export fun
+export funct
