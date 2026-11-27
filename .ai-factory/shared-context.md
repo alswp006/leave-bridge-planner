@@ -226,8 +226,15 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0011: 홈 화면 — D-day 카드 + 입력 폼 + Home.tsx (files: src/components/DdayCard.tsx, src/components/HomeInputFields.tsx, src/state/useHomeForm.ts, src/pages/Home.tsx, src/pages/Home.test.tsx)
 - 0015: 결과 화면 — useResultInput + Result.tsx 조립 (files: src/state/useResultInput.ts, src/pages/Result.tsx, src/pages/Result.test.tsx, src/components/ResultLockedSection.test.tsx, src/components/LockedTier.test.tsx)
 - 0018: 계획 달력 화면 — Calendar.tsx 조립 (files: src/pages/Calendar.tsx, src/pages/Calendar.test.tsx)
+- 0019: 라우팅 연결 + 전역 Provider 배선(App.tsx) (files: src/App.tsx)
+
+## TDD 상태
+⚠️ TDD 테스트 파일 자동 작성에 실패했습니다. 소스 코드를 작성하기 전에 `src/__tests__/packet-XXXX.test.ts` 파일에 AC 기반 테스트를 먼저 작성하세요 (TDD red phase). 테스트 작성 후 구현하세요.
 
 ## Available exports from existing files
+// src/App.tsx
+export default function App() {
+
 // src/components/AdSlot.tsx
 export function AdSlot({ adGroupId, className, variant, theme }: AdSlotProps) {
 
@@ -302,7 +309,4 @@ export function ResultLockedSection({
 export function ScreenScaffold({
 
 // src/components/Sparkline.tsx
-export function Sparkline({
-
-// src/components/StateView.tsx
-exp
+export function 

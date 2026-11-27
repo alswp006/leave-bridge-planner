@@ -209,6 +209,8 @@ describe("결과 화면 — useResultInput + Result.tsx 조립", () => {
     });
     renderResult(withState(INPUT));
     const btn = await screen.findByRole("button", { name: "광고 보고 확인하기" });
+    // 이름(aria-label)은 로드 전에도 붙어 있다 — 로드가 끝나 버튼이 켜진 뒤에 눌러야 한다(안 그러면 경합)
+    await waitFor(() => expect(btn).toBeEnabled());
     await act(async () => {
       fireEvent.click(btn);
     });
@@ -230,11 +232,14 @@ describe("결과 화면 — useResultInput + Result.tsx 조립", () => {
     await screen.findAllByTestId("bridge-card");
     // 기본 SDK 목은 보상까지 낸다 — 버튼을 누르면 열린다
     const btn = await screen.findByRole("button", { name: "광고 보고 확인하기" });
+    // 이름(aria-label)은 로드 전에도 붙어 있다 — 로드가 끝나 버튼이 켜진 뒤에 눌러야 한다(안 그러면 경합)
+    await waitFor(() => expect(btn).toBeEnabled());
     await act(async () => {
       fireEvent.click(btn);
     });
     await waitFor(() => expect(screen.getAllByTestId("compare-row").length).toBeGreaterThan(0));
-    expect(screen.getAllByTestId("bridge-list-row").length).toBeGreaterThan(0);
+    // HOL_B·연차 2일은 겹치지 않는 조합이 정확히 3개라 4번째 이후 목록은 비어 있다(SPEC F5 AC-4 빈 목록 시나리오)
+    expect(screen.getByTestId("bridge-list-card")).toHaveTextContent("더 찾은 조합이 없어요");
     expect(screen.getByTestId("free-tier")).toBeInTheDocument();
   });
 

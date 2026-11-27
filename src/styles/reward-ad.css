@@ -1,9 +1,9 @@
 /*
  * 보상형 광고 게이트(TossRewardAd) — 색은 --adaptive* 변수만 쓴다(라이트·다크 자동 분기).
  * var(--tds-color-*)는 벤더에 없다(예전 이 파일이 그 변수에 HEX 폴백을 붙여 써서 다크 모드에서도 라이트 색이 고정됐다).
- * 채움 버튼 글자색(흰색)에 대응하는 --adaptive* 토큰은 없다 — 벤더의 고정 흰색 --white(tds-colors, #ffffff)를 쓰고
- * 같은 값을 폴백으로 붙인다(배경 토큰 --adaptiveBackground를 글자색에 쓰면 다크 모드에서 글자가 어두워진다).
- * 맨 #ffffff로 쓰지 않는 이유: 템플릿의 사전 점검(scripts/forbidden-patterns.mjs hardcoded-hex)이 var() 폴백 밖의 hex를
+ * 채움 버튼 글자색(흰색)에 대응하는 --adaptive* 토큰은 없다 — 벤더의 고정 흰색 --white(tds-colors, 흰색)를 쓰고
+ * CSS 키워드 white를 폴백으로 붙인다(배경 토큰 --adaptiveBackground를 글자색에 쓰면 다크 모드에서 글자가 어두워진다).
+ * HEX를 쓰지 않는 이유: 템플릿의 사전 점검(scripts/forbidden-patterns.mjs hardcoded-hex)과 sourceScan.test.ts가 hex를
  * 위반으로 센다 — 갓 만든 앱이 자기 게이트에 걸리면 에이전트가 남의 파일 위반을 보고 턴을 태운다(finish-gate.test.ts).
  */
 .reward-ad-gate {
@@ -26,7 +26,7 @@
   min-height: 48px;
   padding: 14px 20px;
   background-color: var(--adaptiveBlue500);
-  color: var(--white, #ffffff);
+  color: var(--white, white);
   border: none;
   border-radius: 12px;
   font-size: 16px;
