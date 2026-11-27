@@ -25,7 +25,7 @@ describe("MyPlans", () => {
   it("계획 날짜 범위를 보조 줄에 보여준다", () => {
     seed([{ id: "a", name: "추석 연휴", leaveDates: ["2026-09-22", "2026-09-23"] }]);
     renderWithProviders(React.createElement(MyPlans, { leaveDays: 5, holidays: HOL_B }));
-    expect(screen.getByTestId("plan-row").textContent).toContain("9/22(화) ~ 9/23(수)");
+    expect(screen.getByTestId("plan-row").textContent).toContain("9/22(화)~9/23(수)");
   });
 
   it("계획이 없으면 아무것도 그리지 않는다", () => {

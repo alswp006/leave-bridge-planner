@@ -110,7 +110,7 @@ describe("통합 검증 + 광고 배치·최종 UX 폴리시", () => {
     const cards = await submitHome("2");
     expect(cards.length).toBeGreaterThanOrEqual(1);
     expect(cards.length).toBeLessThanOrEqual(3);
-    expect(within(cards[0]).getByText(/9\/22\(화\) ~ 9\/27\(일\)/)).toBeInTheDocument();
+    expect(within(cards[0]).getByText(/9\/22\(화\)~9\/27\(일\)/)).toBeInTheDocument();
 
     fireEvent.click(within(cards[0]).getByRole("button", { name: "달력에 담기" }));
 

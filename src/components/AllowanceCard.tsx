@@ -13,7 +13,7 @@ export function AllowanceCard({ dailyWage, days }: { dailyWage: number | null; d
 
   if (dailyWage === null) {
     return (
-      <Card testId="allowance-card">
+      <Card testId="allowance-prompt">
         <Paragraph.Text typography="t6">미사용 연차수당 추정</Paragraph.Text>
         <Spacing size={8} />
         <Paragraph.Text typography="t7" color="var(--adaptiveGrey600)">

@@ -13,9 +13,9 @@ export function formatMD(iso: ISODate): string {
   return `${monthDay(iso)}(${WEEKDAYS.charAt(weekdayIndex(iso))})`;
 }
 
-/** '9/22(화) ~ 9/27(일)' */
+/** '9/22(화)~9/27(일)' */
 export function formatRange(startDate: ISODate, endDate: ISODate): string {
-  return `${formatMD(startDate)} ~ ${formatMD(endDate)}`;
+  return `${formatMD(startDate)}~${formatMD(endDate)}`;
 }
 
 /** '1,234,000원' */

@@ -113,7 +113,7 @@ describe("결과 무료 층 컴포넌트 — SummaryHero·BridgeCards·Allowance
 
   it("AC-3[P0]: AllowanceCard with null dailyWage prompts input and 입력하러 가기 navigates to /", () => {
     wrap(h(AllowanceCard, { dailyWage: null, days: 5 }));
-    const card = screen.getByTestId("allowance-card");
+    const card = screen.getByTestId("allowance-prompt");
     expect(squash(card.textContent)).toContain(squash("일 통상임금을 입력하면 연차수당을 추정해요"));
     expect(squash(card.textContent)).not.toContain("원");
     mockNavigate.mockClear();

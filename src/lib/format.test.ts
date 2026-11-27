@@ -16,7 +16,7 @@ describe("format", () => {
   it("formatMD·formatRange", () => {
     expect(formatMD("2026-09-22")).toBe("9/22(화)");
     expect(formatMD("2026-01-04")).toBe("1/4(일)");
-    expect(formatRange("2026-09-22", "2026-09-27")).toBe("9/22(화) ~ 9/27(일)");
+    expect(formatRange("2026-09-22", "2026-09-27")).toBe("9/22(화)~9/27(일)");
   });
 
   it("formatWon: 콤마 표기", () => {

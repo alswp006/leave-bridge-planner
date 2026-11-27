@@ -167,10 +167,10 @@ describe("결과 무료 층 조립 — MyPlans + FreeTier", () => {
     expect(requestReviewOnce).toHaveBeenCalledTimes(0);
   });
 
-  it("AC-4[P1]: dailyWage가 null이면 빈 상태에서도 allowance-card는 입력 유도로 남는다", () => {
+  it("AC-4[P1]: dailyWage가 null이면 빈 상태에서도 allowance-prompt는 입력 유도로 남는다", () => {
     renderWithProviders(h(FreeTier, { input: { ...input, dailyWage: null }, bridges: [] }));
     const root = screen.getByTestId("free-tier");
-    expect(within(root).getAllByTestId("allowance-card")).toHaveLength(1);
+    expect(within(root).getAllByTestId("allowance-prompt")).toHaveLength(1);
     expect(within(root).getByText("붙여 쓸 수 있는 연휴가 없어요")).toBeInTheDocument();
   });
 });
