@@ -4,9 +4,12 @@ import path from "node:path";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
-import { mockTds, mockAppsInToss } from "@/__tests__/__helpers__/mocks";
+// App·usePlans를 mocks.ts보다 먼저 import한다 — mocks.ts는 import되는 순간 react-router-dom 목
+// (useNavigate/useLocation 스텁)을 등록하므로, 그 뒤에 import한 App·FloatingTabBar는 실제 라우터를 못 본다.
+// 이 테스트는 실제 라우팅(탭 이동·replace)을 검증하므로 라우터는 실물이어야 한다.
 import { usePlans } from "@/state/PlansContext";
 import App from "@/App";
+import { mockTds, mockAppsInToss } from "@/__tests__/__helpers__/mocks";
 
 mockTds();
 mockAppsInToss();
@@ -72,15 +75,16 @@ describe("라우팅 연결 + 전역 Provider 배선(App.tsx)", () => {
   });
 
   it("AC-1[P0]: 알 수 없는 경로는 '/'로 replace 이동한다(히스토리에 남지 않음)", async () => {
-    renderApp(["/start", "/xyz"]);
+    // 직전 항목은 정의된 경로여야 한다('/start' 같은 미정의 경로는 그 자체로 다시 '/'로 리다이렉트된다)
+    renderApp(["/calendar", "/xyz"]);
     expect(loc.pathname).toBe("/");
     expect(screen.getByTestId("page-home")).toBeInTheDocument();
-    // replace였다면 뒤로 가면 '/start' — push였다면 '/xyz'로 돌아가 다시 '/'가 된다
+    // replace였다면 뒤로 가면 '/calendar' — push였다면 '/xyz'로 돌아가 다시 '/'가 된다
     await act(async () => {
       nav(-1);
     });
-    await waitFor(() => expect(loc.pathname).toBe("/start"));
-    expect(screen.getByTestId("page-home")).toBeInTheDocument();
+    await waitFor(() => expect(loc.pathname).toBe("/calendar"));
+    expect(screen.getByTestId("page-calendar")).toBeInTheDocument();
   });
 
   it("AC-2[P0]: PlansProvider가 세 라우트 모두를 감싼다(usePlans가 던지지 않음)", () => {

@@ -106,17 +106,21 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     Card.tsx
     CompareCard.tsx
     CountUp.tsx
+    DdayCard.tsx
     EmptyState.tsx
     FloatingTabBar.tsx
     FreeTier.test.tsx
     FreeTier.tsx
+    HomeInputFields.tsx
     LoadingState.tsx
+    LockedTier.test.tsx
     LockedTier.tsx
     MiniBar.tsx
     MyPlans.test.tsx
     MyPlans.tsx
     PageShell.tsx
     ResultActions.tsx
+    ResultLockedSection.test.tsx
     ResultLockedSection.tsx
     ScreenScaffold.tsx
     Sparkline.tsx
@@ -158,8 +162,11 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     utils.ts
   main.tsx
   pages/
+    Calendar.test.tsx
     Calendar.tsx
+    Home.test.tsx
     Home.tsx
+    Result.test.tsx
     Result.tsx
     __TdsGallery.tsx
   state/
@@ -169,8 +176,10 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     useBridgePlan.ts
     useDateSelection.test.tsx
     useDateSelection.ts
+    useHomeForm.ts
     usePlanEditor.test.tsx
     usePlanEditor.ts
+    useResultInput.ts
   styles/
     globals.css
     reward-ad.css
@@ -195,8 +204,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - planner/candidates.ts: export function findCandidates( leaveDays: number, today: ISODate, deadline: ISODate, holidays: Record<ISODate, string>,
 - planner/planBridges.ts: export function planBridges( input:
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
-- share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
-- storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: u...
+- share.ts: export interface ShareAppOptions; export...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -215,14 +223,11 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0014: 결과 잠금 층 컴포넌트 — CompareCard·BridgeListCard·LockedTier·ResultLockedSection (files: src/components/MiniBar.tsx, src/components/CompareCard.tsx, src/components/BridgeListCard.tsx, src/components/LockedTier.tsx, src/components/ResultLockedSection.tsx)
 - 0016: 계획 달력 컴포넌트·로직 — CalendarGrid·useDateSelection·calendarSummary (files: src/components/CalendarGrid.tsx, src/state/useDateSelection.ts, src/lib/calendarSummary.ts, src/components/CalendarGrid.test.tsx, src/lib/calendarSummary.test.ts)
 - 0017: 계획 편집 상태 훅 — usePlanEditor (files: src/state/usePlanEditor.ts, src/state/usePlanEditor.test.tsx, src/state/useDateSelection.test.tsx)
-
-## TDD 상태
-⚠️ TDD 테스트 파일 자동 작성에 실패했습니다. 소스 코드를 작성하기 전에 `src/__tests__/packet-XXXX.test.ts` 파일에 AC 기반 테스트를 먼저 작성하세요 (TDD red phase). 테스트 작성 후 구현하세요.
+- 0011: 홈 화면 — D-day 카드 + 입력 폼 + Home.tsx (files: src/components/DdayCard.tsx, src/components/HomeInputFields.tsx, src/state/useHomeForm.ts, src/pages/Home.tsx, src/pages/Home.test.tsx)
+- 0015: 결과 화면 — useResultInput + Result.tsx 조립 (files: src/state/useResultInput.ts, src/pages/Result.tsx, src/pages/Result.test.tsx, src/components/ResultLockedSection.test.tsx, src/components/LockedTier.test.tsx)
+- 0018: 계획 달력 화면 — Calendar.tsx 조립 (files: src/pages/Calendar.tsx, src/pages/Calendar.test.tsx)
 
 ## Available exports from existing files
-// src/App.tsx
-export default function App() {
-
 // src/components/AdSlot.tsx
 export function AdSlot({ adGroupId, className, variant, theme }: AdSlotProps) {
 
@@ -255,6 +260,9 @@ export function CompareCard({ rows }: { rows: LeaveCountRow[] }) {
 // src/components/CountUp.tsx
 export function CountUp({
 
+// src/components/DdayCard.tsx
+export function DdayCard() {
+
 // src/components/EmptyState.tsx
 export function EmptyState({
 
@@ -264,6 +272,10 @@ export function FloatingTabBar({ items }: { items: TabItem[] }) {
 
 // src/components/FreeTier.tsx
 export function FreeTier({
+
+// src/components/HomeInputFields.tsx
+export type HomeInputFieldsProps = {
+export function HomeInputFields({
 
 // src/components/LoadingState.tsx
 export function LoadingState({ rows = 3 }: { rows?: number }) {
@@ -293,8 +305,4 @@ export function ScreenScaffold({
 export function Sparkline({
 
 // src/components/StateView.tsx
-export function EmptyState({
-export function LoadingState({
-
-// src/components/SubmitFooter.tsx
-export function SubmitFooter({
+exp
