@@ -112,6 +112,10 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
   lib/
     analytics.ts
     contract.ts
+    date.test.ts
+    date.ts
+    format.test.ts
+    format.ts
     review.ts
     share.ts
     storage.ts
@@ -135,6 +139,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 ### Exports (src/lib/)
 - analytics.ts: export type LogFields = Record<string, string | number | boolean | null>; export const DWELL_MS = 3000; export function fireAndForget(call: () => unknown): void; export function logScreen(page: string, extra?: LogFields): void; export function logClick(name: string, extra?: LogFields): void; export function logImpression(name: string, extra?: LogFields): void; export function useScreenLog(page: string): void
 - contract.ts: export type ISODate = string; export type PlannerInput =
+- date.ts: export function __setClock(fn: (() => Date) | null): void; export function parseISODate(raw: unknown): ISODate | null; export function getToday(): ISODate; export function addDays(iso: ISODate, n: number): ISODate; export function diffDays(from: ISODate, to: ISODate): number; export function weekdayIndex(iso: ISODate): number; export function isWeekend(iso: ISODate): boolean
+- format.ts: export function formatMD(iso: ISODate): string; export function formatRange(startDate: ISODate, endDate: ISODate): string; export function formatWon(amount: number): string; export function makeDraft(block: BridgeBlock): LeavePlanDraft
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
@@ -156,10 +162,15 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - SummaryHero.tsx: SummaryHero
 - TossPurchase.tsx: TossPurchase
 - TossRewardAd.tsx: TossRewardAd
+
+### Module Dependencies (import graph)
+  lib/date.ts → imports: lib/types
+  lib/format.ts → imports: lib/types, lib/date
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
 - 0001: 도메인 타입 + RouteState + 테스트 환경·픽스처 (files: src/lib/types.ts, package.json, vite.config.ts, src/test/setup.ts, src/test/fixtures.ts)
+- 0002: 날짜 유틸 + 표시 포맷(date.ts, format.ts) (files: src/lib/date.ts, src/lib/format.ts, src/lib/date.test.ts, src/lib/format.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
@@ -225,11 +236,9 @@ export function useScreenLog(page: string): void {
 export type ISODate = string;
 export type PlannerInput = { leaveDays: number; dailyWage: number | null; deadline: ISODate };
 
-// src/lib/review.ts
-export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void {
-
-// src/lib/share.ts
-export interface ShareAppOptions {
-export async function shareApp(opts: ShareAppOptions): Promise<void> {
-
-// src/lib/storage.ts
+// src/lib/date.ts
+export function __setClock(fn: (() => Date) | null): void {
+export function parseISODate(raw: unknown): ISODate | null {
+export function getToday(): ISODate {
+export function addDays(iso: ISODate, n: number): ISODate {
+export fun
