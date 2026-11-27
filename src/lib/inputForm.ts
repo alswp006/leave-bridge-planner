@@ -37,14 +37,18 @@ export function validateHomeForm(form: { leaveDays: string; dailyWage: string })
   const errors: FormError[] = [];
 
   const { leaveDays, dailyWage } = form;
-  if (leaveDays.includes(".")) {
+  if (!/\d/.test(leaveDays)) {
+    errors.push({ field: "leaveDays", code: "R1", message: MSG_R1 });
+  } else if (leaveDays.includes(".")) {
     errors.push({ field: "leaveDays", code: "I1", message: MSG_I1 });
   } else if (!parseIntInRange(leaveDays, 1, 30)) {
     errors.push({ field: "leaveDays", code: "R1", message: MSG_R1 });
   }
 
   if (dailyWage !== "") {
-    if (dailyWage.includes(".")) {
+    if (!/\d/.test(dailyWage)) {
+      errors.push({ field: "dailyWage", code: "R2", message: MSG_R2 });
+    } else if (dailyWage.includes(".")) {
       errors.push({ field: "dailyWage", code: "I2", message: MSG_I2 });
     } else if (!parseIntInRange(dailyWage, 1, 1000000)) {
       errors.push({ field: "dailyWage", code: "R2", message: MSG_R2 });
