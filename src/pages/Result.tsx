@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { ScreenScaffold } from "@/components/ScreenScaffold";
 import { LoadingState } from "@/components/LoadingState";
 import { FreeTier } from "@/components/FreeTier";
@@ -32,15 +32,23 @@ function ResultBody({ input }: { input: PlannerInput }) {
 export default function Result() {
   const resolved = useResultInput();
 
-  // 홈에서 스크롤한 채로 넘어와도 결과 요약부터 보이게 맨 위에서 시작한다
-  useEffect(() => {
+  // 홈에서 스크롤한 채로 넘어와도 결과 요약부터 보이게 맨 위에서 시작한다.
+  // 내용이 그려진 뒤(상태 전환·레이아웃 확정)에도 한 번 더 맨 위로 맞춘다.
+  const top = () => {
     try {
+      window.scrollTo?.({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     } catch {
       /* jsdom 등 스크롤 미지원 환경은 무시 */
     }
-  }, []);
+  };
+  useLayoutEffect(top, []);
+  useEffect(() => {
+    top();
+    const id = requestAnimationFrame(top);
+    return () => cancelAnimationFrame(id);
+  }, [resolved.status]);
 
   return (
     <ScreenScaffold>
