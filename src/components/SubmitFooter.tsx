@@ -37,7 +37,7 @@ export function SubmitFooter({
         right: 0,
         bottom: 0,
         minHeight: 52,
-        padding: "12px 16px calc(12px + env(safe-area-inset-bottom))",
+        padding: "12px 20px calc(12px + env(safe-area-inset-bottom))",
         backgroundColor: "var(--adaptiveBackground)",
       }}
     >

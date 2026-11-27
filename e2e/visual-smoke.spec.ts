@@ -13,6 +13,7 @@ import { test, expect, type Page } from "@playwright/test";
 const ROUTES: { path: string; name: string }[] = [
   { path: "/", name: "home" },
   { path: "/result", name: "result" },
+  { path: "/calendar", name: "calendar" },
   // { path: "/settings", name: "settings" },
 ];
 

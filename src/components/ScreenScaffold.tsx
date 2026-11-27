@@ -3,7 +3,7 @@ import { Spacing, Top } from "@toss/tds-mobile";
 import { PageShell } from "./PageShell";
 
 /**
- * 골든 화면 골격 — PageShell + Top('연차징검다리') + 본문(좌우 16px 패딩) + (선택)하단 슬롯.
+ * 골든 화면 골격 — PageShell + Top('연차징검다리') + 본문(좌우 20px 패딩) + (선택)하단 슬롯.
  *
  * Pre-built (재구현 금지): 새 페이지는 이 골격으로 시작하라.
  *   <ScreenScaffold bottom={<SubmitFooter label="연휴 찾기" onClick={...} />}>
@@ -26,7 +26,7 @@ export function ScreenScaffold({
   return (
     <PageShell style={{ paddingTop: 0 }}>
       {top ?? <Top title={<Top.TitleParagraph>연차징검다리</Top.TitleParagraph>} />}
-      <div style={{ padding: "16px 16px 0" }}>
+      <div style={{ padding: "16px 20px 0" }}>
         {children}
         <Spacing size={112} />
       </div>

@@ -62,7 +62,7 @@ export default function Calendar() {
       </div>
       <Spacing size={24} />
 
-      <div style={{ margin: "0 -8px" }}>
+      <div style={{ margin: "0 -20px" }}>
       <TextField
         variant="line"
         label="계획 이름"
