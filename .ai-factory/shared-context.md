@@ -51,8 +51,8 @@ export type BridgeBlock = {
   holidayNames: string[];
 };
 
-/** 연차 N일일 때의 최적 구간 */
-export type LeaveCountRow = { leaveCount: number; block: BridgeBlock };
+/** 연차 N일일 때의 최적 구간. 그 일수로 만들 수 있는 구간이 없으면 block은 null */
+export type LeaveCountRow = { leaveCount: number; block: BridgeBlock | null };
 
 export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data";
 
@@ -122,6 +122,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     format.ts
     holidays.test.ts
     holidays.ts
+    planner/
     review.ts
     share.ts
     storage/
@@ -149,6 +150,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - date.ts: export function __setClock(fn: (() => Date) | null): void; export function parseISODate(raw: unknown): ISODate | null; export function getToday(): ISODate; export function addDays(iso: ISODate, n: number): ISODate; export function diffDays(from: ISODate, to: ISODate): number; export function weekdayIndex(iso: ISODate): number; export function isWeekend(iso: ISODate): boolean
 - format.ts: export function formatMD(iso: ISODate): string; export function formatRange(startDate: ISODate, endDate: ISODate): string; export function formatWon(amount: number): string; export function makeDraft(block: BridgeBlock): LeavePlanDraft
 - holidays.ts: export const HOLIDAY_MAP: Record<ISODate, string> = Object.fromEntries( HOLIDAY_DATA.flatMap((y) => y.holidays.map((h) =; export function getHolidays(year: number): Holiday[]; export function getHolidayName(date: ISODate): string | undefined; export function isOffDay(date: ISODate, map: Record<ISODate, string> = HOLIDAY_MAP): boolean; export function getMissingYears(start: ISODate, end: ISODate): number[]
+- planner/candidates.ts: export function findCandidates( leaveDays: number, today: ISODate, deadline: ISODate, holidays: Record<ISODate, string>,
+- planner/planBridges.ts: export function planBridges( input:
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
 - storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
@@ -164,14 +167,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - AdSlot.tsx: AdSlot
 - Amount.tsx: Amount
 - BottomCTA.tsx: SubmitFooter, ButtonStack
-- Card.tsx: Card
-- CountUp.tsx: CountUp
-- FloatingTabBar.tsx: FloatingTabBar
-- MiniBar.tsx: MiniBar
-- PageShell.tsx: PageShell
-- ScreenScaffold.tsx: ScreenScaffold
-- Sparkline.tsx: Sparkline
-- StateView.tsx: EmptyState, Loadin...
+- Car...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -180,6 +176,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0003: 번들 공휴일 데이터 + 조회 + 원문 대조 게이트 (files: src/data/holidays.ts, src/lib/holidays.ts, src/lib/holidays.test.ts, src/data/holidays.source.ts, src/data/holidays.verify.test.ts)
 - 0004: 저장소 읽기 계층(safeStorage·lbp:input·plans 읽기) (files: src/lib/storage/safeStorage.ts, src/lib/storage/inputStorage.ts, src/lib/storage/plansRead.ts, src/lib/storage/inputStorage.test.ts, src/lib/storage/plansRead.test.ts)
 - 0005: 계획 검증·날짜 충돌 + 쓰기(add/update/delete) (files: src/lib/storage/planValidation.ts, src/lib/storage/plansWrite.ts, src/lib/storage/planValidation.test.ts, src/lib/storage/plansWrite.test.ts)
+- 0006: 징검다리 조합 계산 엔진(planBridges) (files: src/lib/planner/candidates.ts, src/lib/planner/planBridges.ts, src/lib/planner/candidates.test.ts, src/lib/planner/planBridges.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
