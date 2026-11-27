@@ -124,6 +124,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     holidays.ts
     review.ts
     share.ts
+    storage/
     storage.ts
     types.ts
     utils.ts
@@ -150,6 +151,9 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - holidays.ts: export const HOLIDAY_MAP: Record<ISODate, string> = Object.fromEntries( HOLIDAY_DATA.flatMap((y) => y.holidays.map((h) =; export function getHolidays(year: number): Holiday[]; export function getHolidayName(date: ISODate): string | undefined; export function isOffDay(date: ISODate, map: Record<ISODate, string> = HOLIDAY_MAP): boolean; export function getMissingYears(start: ISODate, end: ISODate): number[]
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
 - share.ts: export interface ShareAppOptions; export async function shareApp(opts: ShareAppOptions): Promise<void>
+- storage/inputStorage.ts: export function parsePlannerInput(raw: unknown): PlannerInput | null; export function parseStoredInput(raw: unknown): PlannerInput | null; export function loadInput(): PlannerInput | null; export function saveInput(input: PlannerInput): void
+- storage/plansRead.ts: export function parseLeavePlan(raw: unknown): LeavePlan | null; export function readPlans(): PlansReadResult; export function loadPlans(): LeavePlan[]
+- storage/safeStorage.ts: export const STORAGE_VERSION = 1; export function safeGet(key: string): string | null; export function safeSet(key: string, raw: string): void
 - storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
 - types.ts: export type ISODate = string; export type PlannerInput =; export type Holiday =; export type HolidayYearData =; export type BridgeBlock =; export type LeaveCountRow =; export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data"; export type PlanResult = |
 - utils.ts: export function cn(...classes: (string | boolean | undefined | null)[]): string; export function formatNumber(n: number): string; export function formatCurrency(n: number, currency = 'KRW'): string
@@ -180,6 +184,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0001: 도메인 타입 + RouteState + 테스트 환경·픽스처 (files: src/lib/types.ts, package.json, vite.config.ts, src/test/setup.ts, src/test/fixtures.ts)
 - 0002: 날짜 유틸 + 표시 포맷(date.ts, format.ts) (files: src/lib/date.ts, src/lib/format.ts, src/lib/date.test.ts, src/lib/format.test.ts)
 - 0003: 번들 공휴일 데이터 + 조회 + 원문 대조 게이트 (files: src/data/holidays.ts, src/lib/holidays.ts, src/lib/holidays.test.ts, src/data/holidays.source.ts, src/data/holidays.verify.test.ts)
+- 0004: 저장소 읽기 계층(safeStorage·lbp:input·plans 읽기) (files: src/lib/storage/safeStorage.ts, src/lib/storage/inputStorage.ts, src/lib/storage/plansRead.ts, src/lib/storage/inputStorage.test.ts, src/lib/storage/plansRead.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
