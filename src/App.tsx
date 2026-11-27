@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Result from './pages/Result';
 import Calendar from './pages/Calendar';
 import { PlansProvider } from './state/PlansContext';
+import { CalendarDays, Home as HomeIcon } from 'lucide-react';
 import { FloatingTabBar, type TabItem } from './components/FloatingTabBar';
 
 // Dev-only TDS Gallery route — `import.meta.env.DEV` is statically replaced
@@ -20,7 +21,7 @@ const DevTdsGallery = import.meta.env.DEV
 const CALENDAR_PATH = '/calendar';
 
 /** 하단 탭 높이(FloatingTabBar: 위아래 6px + 버튼 44px + 테두리 1px) + 기기 safe area */
-const TAB_BAR_HEIGHT = 'calc(57px + var(--toss-safe-area-bottom, 0px))';
+const TAB_BAR_HEIGHT = 'calc(68px + var(--toss-safe-area-bottom, 0px))';
 
 /**
  * @AI:NOTE 활성 탭 판정 — '/calendar'만 '계획', 그 외('/'·'/result')는 '홈'.
@@ -31,8 +32,8 @@ function tabItems(pathname: string): TabItem[] {
   const onCalendar = pathname === CALENDAR_PATH;
   const homePath = !onCalendar && pathname === '/result' ? '/result' : '/';
   return [
-    { label: '홈', path: homePath },
-    { label: '계획', path: CALENDAR_PATH },
+    { label: '홈', path: homePath, icon: <HomeIcon size={22} aria-hidden /> },
+    { label: '계획', path: CALENDAR_PATH, icon: <CalendarDays size={22} aria-hidden /> },
   ];
 }
 

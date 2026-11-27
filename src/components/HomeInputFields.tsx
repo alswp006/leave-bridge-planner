@@ -46,6 +46,7 @@ export function HomeInputFields({
     <>
       <Paragraph.Text typography="t4">연차 입력</Paragraph.Text>
       <Spacing size={12} />
+      <div style={{ margin: "0 -20px" }}>
       <TextField
         ref={leaveRef}
         variant="box"
@@ -63,7 +64,7 @@ export function HomeInputFields({
         hasError={!!leaveError}
         help={leaveError}
       />
-      <Spacing size={12} />
+      <Spacing size={4} />
       <TextField
         ref={wageRef}
         variant="box"
@@ -81,11 +82,13 @@ export function HomeInputFields({
         hasError={!!wageError}
         help={wageError ?? "모르면 비워도 돼요 (연차수당 추정에만 쓰여요)"}
       />
+      </div>
       <Spacing size={20} />
       <Paragraph.Text typography="t6" color="var(--adaptiveGrey600)">
         연차 사용 기한
       </Paragraph.Text>
       <Spacing size={8} />
+      <div style={{ margin: "0 -20px" }}>
       <Chip kind="select">
         {chips.map((chip) => (
           <ChipItem
@@ -98,6 +101,7 @@ export function HomeInputFields({
           </ChipItem>
         ))}
       </Chip>
+      </div>
       <Spacing size={32} />
     </>
   );

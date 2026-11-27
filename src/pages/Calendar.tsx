@@ -62,6 +62,7 @@ export default function Calendar() {
       </div>
       <Spacing size={24} />
 
+      <div style={{ margin: "0 -8px" }}>
       <TextField
         variant="line"
         label="계획 이름"
@@ -79,6 +80,7 @@ export default function Calendar() {
           }
         }}
       />
+      </div>
       <Spacing size={24} />
 
       <Paragraph.Text typography="t4">저장된 계획</Paragraph.Text>

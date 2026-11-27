@@ -28,7 +28,7 @@ export function ScreenScaffold({
       {top ?? <Top title={<Top.TitleParagraph>연차징검다리</Top.TitleParagraph>} />}
       <div style={{ padding: "16px 16px 0" }}>
         {children}
-        <Spacing size={96} />
+        <Spacing size={112} />
       </div>
       {bottom}
     </PageShell>
