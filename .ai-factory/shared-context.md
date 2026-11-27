@@ -122,6 +122,10 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
     format.ts
     holidays.test.ts
     holidays.ts
+    longWeekend.test.ts
+    longWeekend.ts
+    native.test.ts
+    native.ts
     planner/
     review.ts
     share.ts
@@ -150,6 +154,8 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - date.ts: export function __setClock(fn: (() => Date) | null): void; export function parseISODate(raw: unknown): ISODate | null; export function getToday(): ISODate; export function addDays(iso: ISODate, n: number): ISODate; export function diffDays(from: ISODate, to: ISODate): number; export function weekdayIndex(iso: ISODate): number; export function isWeekend(iso: ISODate): boolean
 - format.ts: export function formatMD(iso: ISODate): string; export function formatRange(startDate: ISODate, endDate: ISODate): string; export function formatWon(amount: number): string; export function makeDraft(block: BridgeBlock): LeavePlanDraft
 - holidays.ts: export const HOLIDAY_MAP: Record<ISODate, string> = Object.fromEntries( HOLIDAY_DATA.flatMap((y) => y.holidays.map((h) =; export function getHolidays(year: number): Holiday[]; export function getHolidayName(date: ISODate): string | undefined; export function isOffDay(date: ISODate, map: Record<ISODate, string> = HOLIDAY_MAP): boolean; export function getMissingYears(start: ISODate, end: ISODate): number[]
+- longWeekend.ts: export type NextLongWeekendResult = Omit<NextLongWeekend, "dday"> &; export function nextLongWeekend( today: ISODate, holidays: Holidays = HOLIDAY_MAP, ): NextLongWeekendResult | null
+- native.ts: export async function safeShare(opts: ShareAppOptions): Promise<boolean>; export function safeLogImpression(name: string): void; export function safeRequestReviewOnce(): void
 - planner/candidates.ts: export function findCandidates( leaveDays: number, today: ISODate, deadline: ISODate, holidays: Record<ISODate, string>,
 - planner/planBridges.ts: export function planBridges( input:
 - review.ts: export function requestReviewOnce(key: string = REVIEW_REQUESTED_KEY): void
@@ -160,14 +166,7 @@ export type CalendarRouteState = { draft?: LeavePlanDraft };
 - storage/plansWrite.ts: export type WriteResult =; export function addPlan(draft: LeavePlanDraft): WriteResult; export function updatePlan(id: string, draft: LeavePlanDraft): WriteResult; export function deletePlan(id: string): WriteResult
 - storage/safeStorage.ts: export const STORAGE_VERSION = 1; export function safeGet(key: string): string | null; export function safeSet(key: string, raw: string): void
 - storage.ts: export function getItem<T>(key: string): T | null; export function setItem<T>(key: string, value: T): void; export function removeItem(key: string): void
-- types.ts: export type ISODate = string; export type PlannerInput =; export type Holiday =; export type HolidayYearData =; export type BridgeBlock =; export type LeaveCountRow =; export type PlanError = "invalid_leave_days" | "invalid_deadline" | "no_holiday_data"; export type PlanResult = |
-- utils.ts: export function cn(...classes: (string | boolean | undefined | null)[]): string; export function formatNumber(n: number): string; export function formatCurrency(n: number, currency = 'KRW'): string
-
-### Components (src/components/)
-- AdSlot.tsx: AdSlot
-- Amount.tsx: Amount
-- BottomCTA.tsx: SubmitFooter, ButtonStack
-- Car...
+- types.ts: export type ISODate = string; export type PlannerInput =; export type Holiday =; export type HolidayYearData =; export type BridgeBlock =; export type...
 CRITICAL: Before creating any new function, type, or component, check the list above. If something similar exists, import and use it.
 
 ## Already Implemented (do NOT duplicate or overwrite)
@@ -177,6 +176,7 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0004: 저장소 읽기 계층(safeStorage·lbp:input·plans 읽기) (files: src/lib/storage/safeStorage.ts, src/lib/storage/inputStorage.ts, src/lib/storage/plansRead.ts, src/lib/storage/inputStorage.test.ts, src/lib/storage/plansRead.test.ts)
 - 0005: 계획 검증·날짜 충돌 + 쓰기(add/update/delete) (files: src/lib/storage/planValidation.ts, src/lib/storage/plansWrite.ts, src/lib/storage/planValidation.test.ts, src/lib/storage/plansWrite.test.ts)
 - 0006: 징검다리 조합 계산 엔진(planBridges) (files: src/lib/planner/candidates.ts, src/lib/planner/planBridges.ts, src/lib/planner/candidates.test.ts, src/lib/planner/planBridges.test.ts)
+- 0007: 다음 연휴 계산(nextLongWeekend) + 네이티브 호출 안전 래퍼 (files: src/lib/longWeekend.ts, src/lib/longWeekend.test.ts, src/lib/native.ts, src/lib/native.test.ts)
 
 ## Available exports from existing files
 // src/App.tsx
