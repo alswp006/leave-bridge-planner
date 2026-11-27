@@ -25,6 +25,10 @@ export default defineConfig({
     // 워커 폭발 방지(실사고 2026-07-21 global OOM/exit 137): vitest 기본은 CPU 코어 수만큼
     // 포크를 띄운다(16스레드 머신=최대 16개, 각 수백 MB) → jsdom 로드까지 겹쳐 WSL 총 메모리
     // 소진. 미니앱은 테스트 파일이 3~5개라 2포크로 충분하고 메모리를 8배 이상 줄인다.
+    // 파일 시스템을 읽는 테스트(types.ts 소스 검사 등)는 `new URL('…', import.meta.url)`을 쓴다. 웹 변환 모드에서는
+    // vite의 asset-import-meta-url 플러그인이 이를 http://localhost 주소로 바꿔 fileURLToPath가 실패한다 → SSR 변환으로 돌린다
+    // (환경은 그대로 jsdom이라 DOM 전역은 살아 있다).
+    testTransformMode: { ssr: ['**/packet-0001.test.ts'] },
     pool: 'forks',
     poolOptions: { forks: { minForks: 1, maxForks: 2 } },
   },
