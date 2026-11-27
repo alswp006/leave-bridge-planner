@@ -1,14 +1,45 @@
-// @ai-factory:placeholder
-// 배선 선행(wiring-first)이 깐 자리 페이지다 — App.tsx에 `/result`로 이미 연결돼 있다.
-// 이 화면을 담당하는 패킷은 이 파일을 **통째로 교체**하라(위 마커 주석 포함 — 마커가 남으면 산출물로 인정되지 않는다).
-import { PageShell } from "../components/PageShell";
-export default function Result() {
+import { ScreenScaffold } from "@/components/ScreenScaffold";
+import { LoadingState } from "@/components/LoadingState";
+import { FreeTier } from "@/components/FreeTier";
+import { ResultLockedSection } from "@/components/ResultLockedSection";
+import { PlansProvider } from "@/state/PlansContext";
+import { useResultInput } from "@/state/useResultInput";
+import { useBridgePlan } from "@/state/useBridgePlan";
+import { HOLIDAY_MAP } from "@/lib/holidays";
+import type { PlannerInput } from "@/lib/types";
+
+const NO_DATA_MESSAGE = "공휴일 데이터가 아직 갱신되지 않았어요";
+
+function ResultBody({ input }: { input: PlannerInput }) {
+  const plan = useBridgePlan(input, HOLIDAY_MAP);
+  if (!plan) return <LoadingState />;
+
+  // 계산 실패·빈 조합에는 잠금 층도 광고도 두지 않는다
+  const bridges = plan.ok ? plan.bridges : [];
+  const emptyMessage = !plan.ok && plan.error === "no_holiday_data" ? NO_DATA_MESSAGE : undefined;
+
   return (
-    <PageShell>
-      <main data-testid="placeholder-result">
-        <h1>결과</h1>
-        <p>이 화면은 준비 중이에요.</p>
-      </main>
-    </PageShell>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <FreeTier input={input} bridges={bridges} emptyMessage={emptyMessage} />
+      {plan.ok && bridges.length > 0 ? (
+        <ResultLockedSection bridges={bridges} byLeaveCount={plan.byLeaveCount} />
+      ) : null}
+    </div>
+  );
+}
+
+export default function Result() {
+  const resolved = useResultInput();
+
+  return (
+    <ScreenScaffold>
+      {resolved.status === "ready" ? (
+        <PlansProvider>
+          <ResultBody input={resolved.input} />
+        </PlansProvider>
+      ) : (
+        <LoadingState />
+      )}
+    </ScreenScaffold>
   );
 }

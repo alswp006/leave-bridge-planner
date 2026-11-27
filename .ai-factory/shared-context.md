@@ -216,6 +216,9 @@ CRITICAL: Before creating any new function, type, or component, check the list a
 - 0016: 계획 달력 컴포넌트·로직 — CalendarGrid·useDateSelection·calendarSummary (files: src/components/CalendarGrid.tsx, src/state/useDateSelection.ts, src/lib/calendarSummary.ts, src/components/CalendarGrid.test.tsx, src/lib/calendarSummary.test.ts)
 - 0017: 계획 편집 상태 훅 — usePlanEditor (files: src/state/usePlanEditor.ts, src/state/usePlanEditor.test.tsx, src/state/useDateSelection.test.tsx)
 
+## TDD 상태
+⚠️ TDD 테스트 파일 자동 작성에 실패했습니다. 소스 코드를 작성하기 전에 `src/__tests__/packet-XXXX.test.ts` 파일에 AC 기반 테스트를 먼저 작성하세요 (TDD red phase). 테스트 작성 후 구현하세요.
+
 ## Available exports from existing files
 // src/App.tsx
 export default function App() {
